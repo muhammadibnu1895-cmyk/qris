@@ -1,0 +1,9 @@
+package id.inu.soundbox;
+import android.content.*;import org.json.*;import java.text.*;import java.util.*;
+class Store {
+ static android.content.SharedPreferences p(Context c){return c.getSharedPreferences("inu",0);}
+ static JSONArray rows(Context c){try{return new JSONArray(p(c).getString("rows","[]"));}catch(Exception e){return new JSONArray();}}
+ static synchronized boolean add(Context c,String key,long amount){JSONArray a=rows(c);for(int i=0;i<a.length();i++)if(key.equals(a.optJSONObject(i).optString("key")))return false;try{JSONObject o=new JSONObject();o.put("key",key);o.put("amount",amount);o.put("time",System.currentTimeMillis());a.put(o);return p(c).edit().putString("rows",a.toString()).commit();}catch(Exception e){return false;}}
+ static String money(long n){return "Rp "+NumberFormat.getIntegerInstance(new Locale("id","ID")).format(n);}
+ static String day(long t){return new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new Date(t));}
+}

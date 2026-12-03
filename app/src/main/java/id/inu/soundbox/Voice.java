@@ -1,0 +1,3 @@
+package id.inu.soundbox;
+import android.content.*;import android.speech.tts.*;import android.os.*;import java.util.*;
+class Voice {static TextToSpeech t;static boolean ready;static ArrayList<String> pending=new ArrayList<>();static void say(Context c,String s){new Handler(Looper.getMainLooper()).post(()->{pending.add(s);if(t==null){t=new TextToSpeech(c.getApplicationContext(),status->{if(status==TextToSpeech.SUCCESS){ready=t.setLanguage(new Locale("id","ID"))>=0;flush(c);}});}else flush(c);});}static void flush(Context c){if(!ready)return;for(String s:pending){Bundle b=new Bundle();b.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME,Store.p(c).getInt("volume",85)/100f);t.speak(s,TextToSpeech.QUEUE_ADD,b,UUID.randomUUID().toString());}pending.clear();}}
