@@ -44,11 +44,11 @@ jobs:
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk INU-Soundbox-V2.5-RC1.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk INU-Soundbox-V2.5.1-Debugger.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: INU-Soundbox-V2.5-RC1
-          path: INU-Soundbox-V2.5-RC1.apk
+          name: INU-Soundbox-V2.5.1-Debugger
+          path: INU-Soundbox-V2.5.1-Debugger.apk
           if-no-files-found: error

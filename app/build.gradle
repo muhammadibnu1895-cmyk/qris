@@ -1,4 +1,4 @@
 plugins { id 'com.android.application' }
 android { namespace 'id.inu.soundbox'; compileSdk 35
- defaultConfig { applicationId 'id.inu.soundbox'; minSdk 26; targetSdk 35; versionCode 3; versionName '2.5-rc1' }
+ defaultConfig { applicationId 'id.inu.soundbox'; minSdk 26; targetSdk 35; versionCode 4; versionName '2.5.1' }
 }
