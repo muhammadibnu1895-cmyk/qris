@@ -33,15 +33,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Fetch original INU POS icon
+        run: |
+          mkdir -p app/src/main/res/drawable-nodpi
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/muhammadibnu1895-cmyk/inu/main/icon-192.png -o /tmp/inu.png
+          test "$(git hash-object /tmp/inu.png)" = 70b0cb54d1dfebe7e17085f989e78ef3d350c3c4
+          cp /tmp/inu.png app/src/main/res/drawable-nodpi/inu_logo.png
+
       - name: Build APK
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk INU-Soundbox-V1.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk INU-Soundbox-V2.5-RC1.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: INU-Soundbox-APK
-          path: INU-Soundbox-V1.apk
+          name: INU-Soundbox-V2.5-RC1
+          path: INU-Soundbox-V2.5-RC1.apk
           if-no-files-found: error
