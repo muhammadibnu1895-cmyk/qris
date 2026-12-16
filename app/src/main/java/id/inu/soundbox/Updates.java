@@ -1,0 +1,9 @@
+package id.inu.soundbox;
+import android.app.*;import android.content.*;import android.net.Uri;import org.json.*;
+class Updates {
+ static void check(Activity a,boolean manual){new Thread(()->{try{
+ java.net.HttpURLConnection c=(java.net.HttpURLConnection)new java.net.URL("https://api.github.com/repos/muhammadibnu1895-cmyk/qris/releases").openConnection();c.setConnectTimeout(10000);c.setReadTimeout(10000);c.setRequestProperty("Accept","application/vnd.github+json");String body;try(java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){out.write(buf,0,n);if(out.size()>2000000)throw new java.io.IOException("Response too large");}body=out.toString("UTF-8");}finally{c.disconnect();}
+ JSONArray releases=new JSONArray(body);String tag=null,notes=null;long best=0;for(int i=0;i<releases.length();i++){JSONObject r=releases.getJSONObject(i);String t=r.optString("tag_name");if(r.optBoolean("draft")||!t.matches("v[0-9]+\\.[0-9]+\\.[0-9]+"))continue;String[] v=t.substring(1).split("\\.");long code=Long.parseLong(v[0])*1000000+Long.parseLong(v[1])*1000+Long.parseLong(v[2]);if(code>best&&code>2006000){best=code;tag=t;notes=r.optString("body");}}
+ final String found=tag,desc=notes;a.runOnUiThread(()->{if(a.isFinishing()||a.isDestroyed())return;if(found!=null)new AlertDialog.Builder(a).setTitle("Update "+found).setMessage(desc).setPositiveButton("Buka release",(d,k)->a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/muhammadibnu1895-cmyk/qris/releases/tag/"+found)))).setNegativeButton("Nanti",null).show();else if(manual)new AlertDialog.Builder(a).setMessage("Belum ada versi stable lebih baru.").setPositiveButton("OK",null).show();});
+ }catch(Exception e){if(manual)a.runOnUiThread(()->android.widget.Toast.makeText(a,"Gagal cek update",0).show());}}).start();}
+}

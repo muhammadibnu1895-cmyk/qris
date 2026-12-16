@@ -6,7 +6,7 @@ on:
     branches: [main, master]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -41,14 +41,32 @@ jobs:
           cp /tmp/inu.png app/src/main/res/drawable-nodpi/inu_logo.png
 
       - name: Build APK
-        run: gradle --no-daemon :app:assembleDebug
-
-      - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk INU-Soundbox-V2.5.2-Payment-Fix.apk
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+        env:
+          KEYSTORE_B64: ${{ secrets.INU_KEYSTORE_B64 }}
+          INU_STORE_PASSWORD: ${{ secrets.INU_STORE_PASSWORD }}
+          INU_KEY_ALIAS: ${{ secrets.INU_KEY_ALIAS }}
+          INU_KEY_PASSWORD: ${{ secrets.INU_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            export INU_KEYSTORE="$RUNNER_TEMP/inu.jks"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$INU_KEYSTORE"
+            gradle --no-daemon :app:assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk INU-Soundbox.apk
+            "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify --print-certs INU-Soundbox.apk
+            echo "SIGNED_RELEASE=true" >> "$GITHUB_ENV"
+          else
+            gradle --no-daemon :app:assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk INU-Soundbox-debug.apk
+          fi
+      - uses: actions/upload-artifact@v4
         with:
-          name: INU-Soundbox-V2.5.2-Payment-Fix
-          path: INU-Soundbox-V2.5.2-Payment-Fix.apk
+          name: INU-Soundbox-V2.6-RC1
+          path: INU-Soundbox*.apk
           if-no-files-found: error
+      - name: Publish signed release
+        if: env.SIGNED_RELEASE == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum INU-Soundbox.apk > INU-Soundbox.apk.sha256
+          gh release create v2.6.0-rc1 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 2.6 RC1" --notes "Secure release candidate; device tests pending." --prerelease
