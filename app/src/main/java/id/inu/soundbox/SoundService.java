@@ -1,0 +1,10 @@
+package id.inu.soundbox;
+import android.app.*;import android.content.*;import android.os.*;import android.service.notification.NotificationListenerService;
+public class SoundService extends Service {
+ static final String CHANNEL="soundbox_service"; static volatile boolean running;
+ final Handler h=new Handler(Looper.getMainLooper());
+ final Runnable check=new Runnable(){public void run(){try{NotificationManager n=getSystemService(NotificationManager.class);ComponentName cn=new ComponentName(SoundService.this,Listener.class);if(n.isNotificationListenerAccessGranted(cn)){if(!Listener.connected)NotificationListenerService.requestRebind(cn);Voice.prepare(SoundService.this);} }catch(RuntimeException e){Store.log(SoundService.this,"Background check: "+e.getClass().getSimpleName());}h.postDelayed(this,60000);}};
+ static void start(Context c){try{if(c.getSystemService(NotificationManager.class).isNotificationListenerAccessGranted(new ComponentName(c,Listener.class)))c.startForegroundService(new Intent(c,SoundService.class));}catch(RuntimeException e){Store.log(c,"Background start: "+e.getClass().getSimpleName());}}
+ public int onStartCommand(Intent i,int flags,int id){try{NotificationManager n=getSystemService(NotificationManager.class);n.createNotificationChannel(new NotificationChannel(CHANNEL,"Layanan Soundbox",NotificationManager.IMPORTANCE_LOW));PendingIntent p=PendingIntent.getActivity(this,44,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);Notification notification=new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_silent_mode_off).setContentTitle("INU Soundbox aktif").setContentText("Memantau notifikasi pembayaran").setContentIntent(p).setOngoing(true).build();startForeground(44,notification);running=true;h.removeCallbacks(check);h.post(check);return START_STICKY;}catch(RuntimeException e){Store.log(this,"Foreground gagal: "+e.getClass().getSimpleName());stopSelf();return START_NOT_STICKY;}}
+ public IBinder onBind(Intent i){return null;} public void onDestroy(){running=false;h.removeCallbacks(check);super.onDestroy();}
+}
