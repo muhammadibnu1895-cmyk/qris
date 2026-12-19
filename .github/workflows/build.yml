@@ -60,7 +60,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: INU-Soundbox-V2.6-RC4
+          name: INU-Soundbox-V2.6-RC5
           path: INU-Soundbox*.apk
           if-no-files-found: error
       - name: Publish signed release
@@ -69,4 +69,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum INU-Soundbox.apk > INU-Soundbox.apk.sha256
-          gh release create v2.6.0-rc4 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 2.6 RC4" --notes "Smart update candidate; background polling, verified APK download and Android installer. Device tests pending." --prerelease
+          gh release create v2.6.0-rc5 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 2.6 RC5" --notes "Background audio recovery, offline Indonesian voice selection, wake lock, audio focus and playback diagnostics. Device tests pending." --prerelease
