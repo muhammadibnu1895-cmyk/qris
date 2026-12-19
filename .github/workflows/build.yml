@@ -50,7 +50,7 @@ jobs:
           if [ -n "$KEYSTORE_B64" ] && [ -n "$INU_STORE_PASSWORD" ] && [ -n "$INU_KEY_ALIAS" ] && [ -n "$INU_KEY_PASSWORD" ]; then
             export INU_KEYSTORE="$RUNNER_TEMP/inu.jks"
             printf '%s' "$KEYSTORE_B64" | base64 -d > "$INU_KEYSTORE"
-            gradle --no-daemon :app:lintRelease :app:assembleRelease
+            gradle --no-daemon :app:lintRelease :app:assembleRelease || { cat app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt || true; exit 1; }
             cp app/build/outputs/apk/release/app-release.apk INU-Soundbox.apk
             "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify --print-certs INU-Soundbox.apk
             echo "SIGNED_RELEASE=true" >> "$GITHUB_ENV"
