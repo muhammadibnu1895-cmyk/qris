@@ -50,7 +50,7 @@ jobs:
           if [ -n "$KEYSTORE_B64" ] && [ -n "$INU_STORE_PASSWORD" ] && [ -n "$INU_KEY_ALIAS" ] && [ -n "$INU_KEY_PASSWORD" ]; then
             export INU_KEYSTORE="$RUNNER_TEMP/inu.jks"
             printf '%s' "$KEYSTORE_B64" | base64 -d > "$INU_KEYSTORE"
-            gradle --no-daemon :app:assembleRelease
+            gradle --no-daemon :app:lintRelease :app:assembleRelease
             cp app/build/outputs/apk/release/app-release.apk INU-Soundbox.apk
             "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify --print-certs INU-Soundbox.apk
             echo "SIGNED_RELEASE=true" >> "$GITHUB_ENV"
@@ -60,7 +60,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: INU-Soundbox-V2.8-RC1
+          name: INU-Soundbox-V3.0-RC1
           path: INU-Soundbox*.apk
           if-no-files-found: error
       - name: Publish signed release
@@ -69,4 +69,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum INU-Soundbox.apk > INU-Soundbox.apk.sha256
-          gh release create v2.8.0-rc1 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 2.8 RC1" --notes "Mobile navigation and search, voice selection, custom message, repeat payment and optional ding. Device tests pending." --prerelease
+          gh release create v3.0.0-rc1 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 3.0 RC1" --notes "Mobile dashboard, transaction cards, grouped settings, voice sequencing and settings backup. Device tests pending." --prerelease

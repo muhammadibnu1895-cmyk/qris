@@ -2,7 +2,7 @@ package id.inu.soundbox;
 import android.app.*;import android.app.job.*;import android.content.*;import android.content.pm.*;import android.net.Uri;import android.os.*;import org.json.*;import java.io.*;import java.net.*;import java.security.*;import java.util.*;
 public class Updates {
  static final String ROOT="https://github.com/muhammadibnu1895-cmyk/qris/releases/download/";
- static final String VERSION="2.8.0-rc1";
+ static final String VERSION="3.0.0-rc1";
  static final int JOB=2602;
  static class Release {String tag,notes,hash;}
  static long rank(String t){java.util.regex.Matcher m=java.util.regex.Pattern.compile("v(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})(?:-rc(\\d{1,3}))?").matcher(t);if(!m.matches())return -1;return Long.parseLong(m.group(1))*1000000000L+Long.parseLong(m.group(2))*1000000L+Long.parseLong(m.group(3))*1000L+(m.group(4)==null?999:Long.parseLong(m.group(4)));}
