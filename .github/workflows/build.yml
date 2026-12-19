@@ -60,7 +60,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: INU-Soundbox-V2.6-RC6
+          name: INU-Soundbox-V2.8-RC1
           path: INU-Soundbox*.apk
           if-no-files-found: error
       - name: Publish signed release
@@ -69,4 +69,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum INU-Soundbox.apk > INU-Soundbox.apk.sha256
-          gh release create v2.6.0-rc6 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 2.6 RC6" --notes "Payment parser and reconnect recovery, diagnostic counters, JSON backup merge and XLSX export. Device tests pending." --prerelease
+          gh release create v2.8.0-rc1 INU-Soundbox.apk INU-Soundbox.apk.sha256 --target "$GITHUB_SHA" --title "INU Soundbox 2.8 RC1" --notes "Mobile navigation and search, voice selection, custom message, repeat payment and optional ding. Device tests pending." --prerelease

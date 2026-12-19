@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android { namespace 'id.inu.soundbox'; compileSdk 35
  signingConfigs { release { if (System.getenv('INU_KEYSTORE')) { storeFile file(System.getenv('INU_KEYSTORE')); storePassword System.getenv('INU_STORE_PASSWORD'); keyAlias System.getenv('INU_KEY_ALIAS'); keyPassword System.getenv('INU_KEY_PASSWORD') } } }
  buildTypes { release { signingConfig signingConfigs.release } }
- defaultConfig { applicationId 'id.inu.soundbox'; minSdk 26; targetSdk 35; versionCode 11; versionName '2.6.0-rc6' }
+ defaultConfig { applicationId 'id.inu.soundbox'; minSdk 26; targetSdk 35; versionCode 12; versionName '2.8.0-rc1' }
 }
 
 dependencies { implementation 'androidx.core:core:1.13.1' }
